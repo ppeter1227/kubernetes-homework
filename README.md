@@ -190,11 +190,12 @@ deployment "python-backend" successfully rolled out
 #### 3. ConfigMap HTML Update & Rolling Update (`v2.0`)
 ![ConfigMap and Rolling Update](screenshots/03-configmap-and-rolling-update.png)
 
-## 11. AI Usage Disclosure
-
-Artificial Intelligence (AI) tools were used to assist in structuring, formatting, and refining this `README.md` documentation. All deployments, cluster configurations, load tests, and measurements were executed and verified manually in the Kubernetes environment.
 #### 4. Helm Validation, Deployment & Upgrade
 ![Helm Deploy and Upgrade](screenshots/04-helm-deploy-and-upgrade.png)
 
 #### 5. HPA Full Lifecycle (Scale-Up to 5 & Scale-Down to 2 Replicas)
 ![HPA Scale-Up and Scale-Down](screenshots/05-hpa-scaleup-and-scaledown.png)
+
+## 11. AI Usage Disclosure
+
+Artificial Intelligence (AI) tools were used to assist in structuring, formatting, and refining this `README.md` documentation. All deployments, cluster configurations, load tests, and measurements were executed and verified manually in the Kubernetes environment.
