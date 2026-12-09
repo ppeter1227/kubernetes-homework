@@ -1,0 +1,81 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-config
+  namespace: {{ .Release.Namespace }}
+data:
+  nginx.conf: |
+    server {
+        listen 80;
+        server_name _;
+
+        location / {
+            root /usr/share/nginx/html;
+            index index.html;
+            try_files $uri $uri/ /index.html;
+        }
+
+        location /api/ {
+            proxy_pass http://python-backend:{{ .Values.python.service.port }};
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_read_timeout 30s;
+        }
+
+        location = /health {
+            proxy_pass http://python-backend:{{ .Values.python.service.port }}/health;
+            proxy_set_header Host $host;
+        }
+    }
+  index.html: |
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Kubernetes Homework - TUVPYN</title>
+      <style>
+        body { font-family: Arial, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; background: #f6f8fa; color: #1f2328; }
+        .card { background: #fff; border: 1px solid #d0d7de; border-radius: 8px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+        h1 { margin-top: 0; }
+        .actions { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0; }
+        button { padding: 10px 16px; border: none; border-radius: 6px; background: #0969da; color: #fff; cursor: pointer; font-size: 14px; }
+        button:hover { background: #0550ae; }
+        pre { background: #161b22; color: #e6edf3; padding: 16px; border-radius: 6px; overflow-x: auto; min-height: 80px; }
+        .links a { margin-right: 16px; color: #0969da; }
+      </style>
+    </head>
+    <body>
+      <div class="card">
+        <h1>Two-Tier Kubernetes Web Application (TUVPYN)</h1>
+        <p>Nginx frontend forwarding API requests to the Python Flask backend.</p>
+        <div class="actions">
+          <button onclick="callApi('/api/message')">Get Message (/api/message)</button>
+          <button onclick="callApi('/api/info')">Get Backend Info (/api/info)</button>
+          <button onclick="callApi('/api/compute?seconds=3')">Run Compute (/api/compute?seconds=3)</button>
+        </div>
+        <div class="links">
+          Direct links:
+          <a href="/api/message" target="_blank">/api/message</a>
+          <a href="/api/info" target="_blank">/api/info</a>
+          <a href="/api/compute?seconds=3" target="_blank">/api/compute</a>
+        </div>
+        <h3>Response:</h3>
+        <pre id="output">Click a button above to query the Python backend...</pre>
+      </div>
+      <script>
+        async function callApi(path) {
+          const out = document.getElementById('output');
+          out.textContent = 'Loading ' + path + ' ...';
+          try {
+            const res = await fetch(path);
+            const data = await res.json();
+            out.textContent = JSON.stringify(data, null, 2);
+          } catch (err) {
+            out.textContent = 'Error: ' + err;
+          }
+        }
+      </script>
+    </body>
+    </html>
