@@ -196,4 +196,3 @@ deployment "python-backend" successfully rolled out
 
 #### 5. HPA Full Lifecycle (Scale-Up to 5 & Scale-Down to 2 Replicas)
 ![HPA Scale-Up and Scale-Down](screenshots/05-hpa-scaleup-and-scaledown.png)
-'@ | Set-Content -Encoding UTF8 C:\Users\ppete\kubernetes-homework\README.md
